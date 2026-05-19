@@ -1,0 +1,71 @@
+﻿@model BillBuddy.Common.DTOs.BillDTOs.DashboardDTO
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>Dashboard</h2>
+
+<h4>Welcome, @ViewBag.UserName</h4>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <h5>Total Bills</h5>
+            <h3>@Model.TotalBills</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <h5>Pending Bills</h5>
+            <h3>@Model.PendingBills</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <h5>Paid Bills</h5>
+            <h3>@Model.PaidBills</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <h5>Total Due Amount</h5>
+            <h3>@Model.TotalDueAmount</h3>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <div class="card p-3">
+        <h5>Nearest Due Bill</h5>
+
+        @if (Model.NearestDueBillTitle != null)
+        {
+            <p>
+                <strong>@Model.NearestDueBillTitle</strong>
+                is due on
+                <strong>@Model.NearestDueDate?.ToString("dd MMM yyyy")</strong>
+            </p>
+        }
+        else
+        {
+            <p>No pending bills found.</p>
+        }
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-controller="Bill" asp-action="Index" class="btn btn-primary">My Bills</a>
+    <a asp-controller="Bill" asp-action="Create" class="btn btn-success">Add Bill</a>
+    <a asp-controller="Account" asp-action="ChangePassword" class="btn btn-warning">Change Password</a>
+    <a asp-controller="Account" asp-action="Logout" class="btn btn-danger">Logout</a>
+    <form asp-controller="Account" asp-action="DeleteAccount" method="post" style="display:inline;">
+        <button type="submit" class="btn btn-danger"
+                onclick="return confirm('Are you sure you want to delete your account? All your bills will also be deleted permanently.')">
+            Delete My Account
+        </button>
+    </form>
+</div>

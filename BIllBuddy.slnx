@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BillBuddy.BLL/BillBuddy.BLL.csproj" />
+  <Project Path="BillBuddy.Common/BillBuddy.Common.csproj" />
+  <Project Path="BillBuddy.DAL/BillBuddy.DAL.csproj" />
+  <Project Path="BIllBuddy/BIllBuddy.csproj" />
+</Solution>
